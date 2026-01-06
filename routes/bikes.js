@@ -1,12 +1,21 @@
 var express = require('express');
 var router = express.Router();
-
+var Bikes = require('../models/bike').Bikes;
 /* GET users listing. */
 router.get('/', function(req, res, next) {
-  res.send('Новый маршрутизатор, для маршрутов, начинающихся с bikes');
+  res.send('Новый маршрутизатор, для маршрутов, начинающихся с Bikes');
 });
-/* Страница байков */
-router.get("/:nick", function(req, res, next) {
-    res.send(req.params.nick);
+/* Страница bikes */
+router.get("/:nick", async function(req, res, next) {
+   var bikes = await Bikes.find({nick: req.params.nick});
+   console.log(bikes)
+   if(!bikes.length) return next(new Error("Нет такого велосипеда в наличии"))
+       var bike = bikes[0];
+       res.render('bike', {
+           title: bike.title,
+           picture: bike.avatar,
+           desc: bike.desc
+       })
 });
 module.exports = router;
+
