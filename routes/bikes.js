@@ -1,12 +1,14 @@
 var express = require('express');
 var router = express.Router();
 var Bikes = require('../models/bike').Bikes;
+var checkAuth = require("../middlewares/checkAuth.js");
 /* GET users listing. */
 router.get('/', function(req, res, next) {
   res.send('Новый маршрутизатор, для маршрутов, начинающихся с Bikes');
 });
 /* Страница bikes */
-router.get("/:nick", async function(req, res, next) {
+router.get("/:nick", checkAuth, async function(req, res, next) {
+
    var bikes = await Bikes.find({nick: req.params.nick});
    console.log(bikes)
    if(!bikes.length) return next(new Error("Нет такого велосипеда в наличии"))
